@@ -1,0 +1,57 @@
+/* ==========================================================================
+   BEN 10 - HERO TIME! — DESIGN TOKENS
+   Estética oficial Ben 10 Clássico (2005) + Temática Vulcânica do Chama
+   ========================================================================== */
+
+:root {
+  /* Omnitrix Verde Clássico */
+  --omni-lime: #a4ff00;
+  --omni-green: #72e800;
+  --omni-green-deep: #2d7a00;
+  --omni-green-dark: #102e00;
+  --omni-glow: rgba(164, 255, 0, 0.55);
+  --omni-glow-soft: rgba(164, 255, 0, 0.18);
+
+  /* Omnitrix Alerta Vermelho (Controle Bloqueado) */
+  --omni-red: #ff2436;
+  --omni-red-bright: #ff5c6a;
+  --omni-red-deep: #7a000d;
+  --omni-red-glow: rgba(255, 36, 54, 0.65);
+
+  /* Chassi Metálico & Traço Cartoon */
+  --ink: #050806;
+  --bg-void: #070c09;
+  --metal-900: #101714;
+  --metal-800: #1b2420;
+  --metal-700: #2c3833;
+  --metal-600: #45544d;
+  --metal-light: #7c8f86;
+  --ceramic: #f4f8f3;
+  --text-muted: #9eb0a6;
+
+  /* Chama — Rocha Vulcânica & Magma */
+  --lava-white: #fff4b8;
+  --lava-gold: #ffcf24;
+  --lava-orange: #ff6a00;
+  --lava-red: #d41f00;
+  --lava-glow: rgba(255, 106, 0, 0.55);
+  --rock-dark: #1e1210;
+  --rock-mid: #321d19;
+  --rock-light: #4b2d26;
+
+  /* Tipografia */
+  --font-hero: 'Orbitron', 'Chakra Petch', sans-serif;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-hud: 'Barlow Condensed', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Touch */
+  --touch-min: 48px;
+  --max-width: 980px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Curvas de Animação */
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.48, 0.64, 1);
+}

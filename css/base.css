@@ -1,0 +1,437 @@
+/* ==========================================================================
+   BEN 10 - HERO TIME! — BASE, FUNDO ATMOSFÉRICO E TRANSIÇÕES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  min-height: 100%;
+  background-color: var(--bg-void);
+  color: var(--ceramic);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-void);
+  color: var(--ceramic);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--omni-lime);
+  outline-offset: 4px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Shell Principal */
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  isolation: isolate;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(114, 232, 0, 0.17) 0%, rgba(16, 46, 0, 0.25) 34%, transparent 66%),
+    radial-gradient(ellipse at 50% 100%, rgba(16, 34, 22, 0.65) 0%, var(--bg-void) 70%),
+    linear-gradient(180deg, #09120c 0%, #050907 100%);
+}
+
+/* ==========================================================================
+   TEMAS DINÂMICOS DA FASE CHAMA CONFORME A DIFICULDADE:
+   - diff-recruta (Fácil): Normal / Calmo
+   - diff-heroi   (Padrão): Começa a Esquentar
+   - diff-mestre  (Difícil): ERUPÇÃO SOLAR-VULCÂNICA!
+   ========================================================================== */
+.app-shell.theme-chama {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(164, 255, 0, 0.14) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 85%, rgba(145, 72, 24, 0.22) 0%, transparent 62%),
+    linear-gradient(180deg, #0b110d 0%, #120d0c 58%, #090707 100%);
+}
+
+/* Padrão (Herói): começa a esquentar */
+.app-shell.theme-chama.diff-heroi {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(164, 255, 0, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 54%, rgba(255, 128, 0, 0.26) 0%, rgba(155, 32, 6, 0.3) 44%, transparent 74%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 92, 0, 0.34) 0%, #160704 58%, #080303 100%);
+}
+
+/* Difícil (Mestre): ERUPÇÃO TOTAL! */
+.app-shell.theme-chama.diff-mestre {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(255, 180, 30, 0.22) 0%, transparent 44%),
+    radial-gradient(ellipse at 50% 42%, rgba(255, 76, 0, 0.44) 0%, rgba(190, 18, 0, 0.42) 45%, transparent 78%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 200, 40, 0.48) 0%, #3a0602 48%, #0f0202 100%);
+}
+
+/* Cenário Celestial Dinâmico da Estrela Pyros (transições puras de opacidade — sem piscar no mobile!) */
+.pyros-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 420ms ease;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.app-shell.theme-chama .pyros-backdrop {
+  opacity: 0.48;
+}
+
+.app-shell.theme-chama.diff-heroi .pyros-backdrop {
+  opacity: 0.88;
+}
+
+.app-shell.theme-chama.diff-mestre .pyros-backdrop {
+  opacity: 1;
+}
+
+.pyros-backdrop__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Camadas progressivas no SVG de fundo conforme a dificuldade */
+.pyros-corona-glow {
+  animation: pyrosCoronaPulse 5.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.pyros-heat-layer {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.app-shell.theme-chama.diff-heroi .pyros-heat-layer,
+.app-shell.theme-chama.diff-mestre .pyros-heat-layer {
+  opacity: 1;
+}
+
+.pyros-flare {
+  animation: solarFlareArc 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.pyros-eruption-layer {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.app-shell.theme-chama.diff-mestre .pyros-eruption-layer {
+  opacity: 1;
+}
+
+.pyros-geyser {
+  animation: eruptionGeyser 2.1s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.pyros-heatwave-pulse {
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 110, 0, 0.34) 0%, rgba(212, 20, 0, 0.14) 45%, transparent 72%);
+  transition: opacity 540ms ease;
+}
+
+.app-shell.theme-chama.diff-mestre .pyros-heatwave-pulse {
+  opacity: 1;
+  animation: eruptionSkyFlash 2.2s ease-in-out infinite;
+}
+
+/* Brilho cônico giratório sutil atrás do Omnitrix */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  width: 960px;
+  height: 960px;
+  transform: translateX(-50%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 32deg,
+    rgba(164, 255, 0, 0.045) 45deg,
+    transparent 58deg 122deg,
+    rgba(164, 255, 0, 0.04) 135deg,
+    transparent 148deg 212deg,
+    rgba(164, 255, 0, 0.045) 225deg,
+    transparent 238deg 302deg,
+    rgba(164, 255, 0, 0.04) 315deg,
+    transparent 328deg 360deg
+  );
+  animation: slowSpin 38s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-shell.theme-chama::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 30deg,
+    rgba(255, 166, 36, 0.065) 45deg,
+    transparent 60deg 120deg,
+    rgba(255, 92, 0, 0.055) 135deg,
+    transparent 150deg 210deg,
+    rgba(255, 184, 48, 0.065) 225deg,
+    transparent 240deg 300deg,
+    rgba(255, 92, 0, 0.055) 315deg,
+    transparent 330deg 360deg
+  );
+}
+
+/* Canvas de Partículas (Energia Verde / Brasas do Chama) */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Vinheta sutil */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(3, 5, 4, 0.72) 100%);
+}
+
+/* Telas */
+.screen {
+  position: relative;
+  z-index: 5;
+  display: none;
+  width: 100%;
+  min-height: 100dvh;
+  padding-top: calc(16px + var(--safe-top));
+  padding-bottom: calc(36px + var(--safe-bottom));
+  padding-left: clamp(14px, 4vw, 32px);
+  padding-right: clamp(14px, 4vw, 32px);
+}
+
+.screen.is-active {
+  display: flex;
+  flex-direction: column;
+  animation: screenFadeIn 320ms var(--ease-snap) both;
+}
+
+/* Flash Verde do Omnitrix na Transição entre Menu e Fases */
+.omni-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  background: radial-gradient(circle at center, #ddff80 0%, var(--omni-lime) 36%, #2f8a00 72%, #061400 100%);
+}
+
+.omni-flash.is-playing {
+  visibility: visible;
+  animation: omniFlashAnim 480ms var(--ease-snap) forwards;
+}
+
+.omni-flash--chama {
+  background: radial-gradient(circle at center, #fff5b8 0%, var(--lava-gold) 32%, var(--lava-orange) 68%, #2a0600 100%);
+}
+
+/* Botões utilitários discretos no topo (Voltar / Som) */
+.top-controls {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.top-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ceramic);
+  background: rgba(16, 23, 20, 0.85);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: transform 140ms var(--ease-snap), color 140ms ease, background 140ms ease;
+}
+
+.top-pill-btn:hover {
+  transform: translateY(-2px);
+  color: var(--omni-lime);
+  background: rgba(27, 36, 32, 0.96);
+}
+
+.top-pill-btn:active {
+  transform: translateY(1px);
+}
+
+.top-icon-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-left: auto;
+}
+
+.top-icon-btn.is-muted {
+  color: var(--text-muted);
+}
+
+/* Modal de Pré-Lançamento da Fase */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 8, 6, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+  animation: fadeSimple 180ms ease forwards;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 500px;
+  background: linear-gradient(180deg, #271612 0%, #130b09 100%);
+  border: 3px solid var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(255, 106, 0, 0.55);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  overflow: hidden;
+  animation: popIn 240ms var(--ease-bounce) both;
+}
+
+.modal-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(5, 8, 6, 0.6);
+  border-bottom: 2px solid var(--ink);
+}
+
+.modal-box__title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lava-gold);
+}
+
+.modal-box__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.94rem;
+  color: #e2e8e4;
+}
+
+.modal-box__foot {
+  padding: 14px 20px;
+  background: rgba(5, 8, 6, 0.48);
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(5, 8, 6, 0.55);
+  border: 2px solid var(--ink);
+  border-left: 4px solid var(--lava-orange);
+}
+
+.modal-badge-row strong {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lava-gold);
+}
+
+.modal-note {
+  padding: 12px 14px;
+  background: rgba(16, 46, 0, 0.45);
+  border: 2px solid var(--ink);
+  border-left: 4px solid var(--omni-lime);
+  font-size: 0.86rem;
+  color: #d6e6dc;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

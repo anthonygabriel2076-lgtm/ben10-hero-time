@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050806">
+  <meta name="description" content="Ben 10 - Hero Time! Interface oficial estilizada com Omnitrix interativo, seleção de fases e dossiê completo da fase Chama.">
+  <title>Ben 10 - Hero Time!</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23050806' stroke='%23a4ff00' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23a4ff00'/%3E%3Cpolygon points='10,16 31,32 10,48' fill='%23050806'/%3E%3Cpolygon points='54,16 33,32 54,48' fill='%23050806'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/images/chama-silhouette.png">
+  <link rel="preload" as="image" href="assets/images/chama-sprite.png">
+  <link rel="preload" as="image" href="assets/images/forest-bg.png">
+  <link rel="preload" as="image" href="assets/sprites/ben-atlas.png">
+  <link rel="preload" as="image" href="assets/sprites/chama-atlas.png">
+
+  <!-- Fontes Expressivas Estilo Ben 10 Clássico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Folhas de Estilo Modulares -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/omnitrix.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Cenário Celestial Dinâmico da Estrela Pyros (Normal -> Aquecendo -> ERUPÇÃO!) -->
+    <div class="pyros-backdrop" aria-hidden="true">
+      <svg class="pyros-backdrop__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="pyrosStarSphere" cx="50%" cy="108%" r="68%">
+            <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.72"/>
+            <stop offset="22%" stop-color="#ffaa00" stop-opacity="0.56"/>
+            <stop offset="48%" stop-color="#d42b00" stop-opacity="0.34"/>
+            <stop offset="76%" stop-color="#4a0903" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#070303" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="pyrosFlareGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#ffcf24" stop-opacity="0.82"/>
+            <stop offset="55%" stop-color="#ff5e00" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#ff2e00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="eruptionColumnGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#fff9cc" stop-opacity="0.98"/>
+            <stop offset="28%" stop-color="#ffbe26" stop-opacity="0.88"/>
+            <stop offset="64%" stop-color="#ff4800" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#9e0800" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="pyrosIslandRock" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c1410"/>
+            <stop offset="75%" stop-color="#140807"/>
+            <stop offset="100%" stop-color="#6b1a06"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Camada 1 (Base Normal - Recruta): Horizonte estelar calmo -->
+        <rect class="pyros-corona-glow" width="1440" height="900" fill="url(#pyrosStarSphere)"/>
+
+        <!-- Camada 2 (Aquecendo - Herói & Mestre): Proeminências solares e arcos de calor -->
+        <g class="pyros-heat-layer">
+          <path class="pyros-flare" d="M120 900 Q260 540 470 760 Q320 690 210 900 Z" fill="url(#pyrosFlareGrad)"/>
+          <path class="pyros-flare" style="animation-delay:-1.7s;" d="M980 900 Q1160 510 1350 790 Q1190 660 1070 900 Z" fill="url(#pyrosFlareGrad)"/>
+          <path class="pyros-flare" style="animation-delay:-2.9s;" d="M540 900 Q720 620 910 900 Q735 760 610 900 Z" fill="url(#pyrosFlareGrad)" opacity="0.6"/>
+        </g>
+
+        <!-- Camada 3 (ERUPÇÃO! - Mestre do Omnitrix): Gêiseres vulcânicos & colunas gigantes de magma -->
+        <g class="pyros-eruption-layer">
+          <path class="pyros-geyser" d="M170 900 C210 640 165 390 250 180 C295 360 330 610 340 900 Z" fill="url(#eruptionColumnGrad)"/>
+          <path class="pyros-geyser" style="animation-delay:-0.7s;" d="M620 900 C655 580 680 310 725 120 C780 320 800 585 835 900 Z" fill="url(#eruptionColumnGrad)" opacity="0.9"/>
+          <path class="pyros-geyser" style="animation-delay:-1.3s;" d="M1110 900 C1140 620 1170 360 1235 160 C1285 370 1295 620 1320 900 Z" fill="url(#eruptionColumnGrad)"/>
+          <!-- Respingos de magma incandescente lançados no céu durante a erupção -->
+          <g fill="#ffe680" opacity="0.88">
+            <circle cx="245" cy="240" r="8"/>
+            <circle cx="288" cy="310" r="5"/>
+            <circle cx="718" cy="190" r="9"/>
+            <circle cx="764" cy="270" r="6"/>
+            <circle cx="672" cy="295" r="5"/>
+            <circle cx="1225" cy="220" r="8"/>
+            <circle cx="1178" cy="305" r="5"/>
+          </g>
+        </g>
+
+        <!-- Curvatura da superfície solar de Pyros -->
+        <ellipse cx="720" cy="1020" rx="860" ry="270" fill="#2a0904" stroke="#ff8800" stroke-opacity="0.52" stroke-width="5"/>
+
+        <!-- Ilhas de rocha vulcânica flutuando na órbita baixa de Pyros -->
+        <g stroke="#060303" stroke-width="4" stroke-linejoin="round" opacity="0.76">
+          <polygon points="75,650 185,624 235,662 155,700 92,684" fill="url(#pyrosIslandRock)"/>
+          <polygon points="1220,600 1345,576 1390,624 1300,664 1235,638" fill="url(#pyrosIslandRock)"/>
+          <polygon points="1110,720 1185,706 1212,738 1152,756" fill="url(#pyrosIslandRock)"/>
+          <polygon points="245,748 318,735 344,764 282,782" fill="url(#pyrosIslandRock)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="pyros-heatwave-pulse" aria-hidden="true"></div>
+
+    <!-- Partículas Ambientais (Energia Omnitrix / Brasas do Chama) -->
+    <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Cortina de Flash Verde/Âmbar do Omnitrix -->
+    <div class="omni-flash" id="omni-flash" aria-hidden="true">
+      <svg width="128" height="128" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="#050806" stroke="#a4ff00" stroke-width="6"/>
+        <circle cx="60" cy="60" r="44" fill="#a4ff00"/>
+        <polygon points="16,28 58,60 16,92" fill="#050806"/>
+        <polygon points="104,28 62,60 104,92" fill="#050806"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         TELA 1: MENU PRINCIPAL
+         Omnitrix V3 no meio-topo -> "Ben 10 - Hero Time!" -> Botão JOGAR esculpido
+         ==================================================================== -->
+    <section class="screen is-active" id="screen-menu" aria-labelledby="menu-hero-title">
+      <header class="top-controls">
+        <span></span>
+        <button
+          type="button"
+          class="top-pill-btn top-icon-btn js-audio-toggle"
+          id="btn-audio-menu"
+          aria-label="Alternar efeitos sonoros"
+          title="Efeitos Sonoros"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </header>
+
+      <main class="menu-center">
+        <!-- Omnitrix V3 no Meio-Topo: Brilhante, Fluido e com Detalhes Clássicos -->
+        <div class="omnitrix-stage menu-omnitrix-wrap" id="menu-omnitrix">
+          <div class="omnitrix-aura" aria-hidden="true"></div>
+          <div class="omnitrix-orbit" aria-hidden="true"></div>
+          <div class="omnitrix-orbit-inner" aria-hidden="true"></div>
+          <div class="omnitrix-shockwave" id="menu-omnitrix-shockwave" aria-hidden="true"></div>
+
+          <button
+            type="button"
+            class="omnitrix-watch omnitrix-watch--menu"
+            id="btn-menu-omnitrix"
+            aria-label="Ativar Omnitrix e abrir seleção de fases"
+          >
+            <span class="omnitrix-cuff omnitrix-cuff--top" aria-hidden="true"></span>
+            <span class="omnitrix-cuff omnitrix-cuff--bottom" aria-hidden="true"></span>
+
+            <div class="omnitrix-bezel" aria-hidden="true">
+              <span class="omnitrix-pip"></span>
+              <span class="omnitrix-pip"></span>
+              <span class="omnitrix-pip"></span>
+              <span class="omnitrix-pip"></span>
+            </div>
+
+            <div class="omnitrix-faceplate">
+              <div class="omnitrix-morph-face">
+                <span class="omni-shutter omni-shutter--left" aria-hidden="true"></span>
+                <span class="omni-shutter omni-shutter--right" aria-hidden="true"></span>
+              </div>
+              <div class="omnitrix-lens-gleam"></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Nome Oficial: Ben 10 - Hero Time! -->
+        <div class="hero-title-lockup">
+          <h1 class="hero-title" id="menu-hero-title">
+            <span class="hero-title__brand">
+              BEN <span class="hero-title__ten">10</span>
+            </span>
+            <span class="hero-title__tagline">Hero Time!</span>
+          </h1>
+        </div>
+
+        <!-- Botão Exclusivo JOGAR — Brasão Cyber-Omnitrix com Asas Metálicas (Nada Retangular!) -->
+        <button type="button" class="play-omni-btn" id="btn-play-game" aria-label="Jogar Ben 10 Hero Time">
+          <svg class="play-omni-btn__art" viewBox="0 0 380 112" aria-hidden="true">
+            <defs>
+              <linearGradient id="playCoreGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ecff9e"/>
+                <stop offset="46%" stop-color="#a4ff00"/>
+                <stop offset="100%" stop-color="#4eb800"/>
+              </linearGradient>
+              <linearGradient id="playArmorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#45544d"/>
+                <stop offset="50%" stop-color="#19211d"/>
+                <stop offset="100%" stop-color="#0b100d"/>
+              </linearGradient>
+              <linearGradient id="playWhiteTube" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#9aa8a0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Asa esquerda blindada que abre no hover -->
+            <g class="play-wing-left" stroke="#050806" stroke-width="4" stroke-linejoin="round">
+              <path d="M58 22 L18 36 L6 56 L18 76 L58 90 L44 56 Z" fill="url(#playArmorGrad)"/>
+              <path d="M46 38 L22 46 L16 56 L22 66 L46 74" fill="none" stroke="#a4ff00" stroke-width="3"/>
+            </g>
+
+            <!-- Asa direita blindada que abre no hover -->
+            <g class="play-wing-right" stroke="#050806" stroke-width="4" stroke-linejoin="round">
+              <path d="M322 22 L362 36 L374 56 L362 76 L322 90 L336 56 Z" fill="url(#playArmorGrad)"/>
+              <path d="M334 38 L358 46 L364 56 L358 66 L334 74" fill="none" stroke="#a4ff00" stroke-width="3"/>
+            </g>
+
+            <!-- Corpo central esculpido em lâmina alienígena (sem formato retangular!) -->
+            <path
+              d="M66 18 L112 8 L286 8 L334 26 L348 56 L334 86 L286 104 L112 104 L66 94 L46 56 Z"
+              fill="url(#playArmorGrad)"
+              stroke="#050806"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+
+            <!-- Frisos brancos metálicos estilo Omnitrix Clássico -->
+            <path d="M122 14 L276 14 L288 22 L114 22 Z" fill="url(#playWhiteTube)" stroke="#050806" stroke-width="2"/>
+            <path d="M114 90 L288 90 L276 98 L122 98 Z" fill="url(#playWhiteTube)" stroke="#050806" stroke-width="2"/>
+
+            <!-- Núcleo energético verde chanfrado -->
+            <path
+              d="M92 22 L288 22 L322 36 L332 56 L322 76 L288 90 L92 90 L70 56 Z"
+              fill="url(#playCoreGrad)"
+              stroke="#050806"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            />
+
+            <!-- Medalhão circular giratório do Omnitrix acoplado à esquerda do botão -->
+            <g class="play-emblem-spin">
+              <circle cx="96" cy="56" r="30" fill="#18211c" stroke="#050806" stroke-width="4"/>
+              <circle cx="96" cy="56" r="22" fill="#a4ff00" stroke="#050806" stroke-width="3"/>
+              <polygon points="76,41 95,56 76,71" fill="#050806"/>
+              <polygon points="116,41 97,56 116,71" fill="#050806"/>
+              <circle cx="96" cy="30" r="3.5" fill="#a4ff00" stroke="#050806" stroke-width="1.5"/>
+              <circle cx="96" cy="82" r="3.5" fill="#a4ff00" stroke="#050806" stroke-width="1.5"/>
+            </g>
+          </svg>
+
+          <span class="play-omni-btn__content">
+            <span class="play-omni-btn__text">Jogar</span>
+          </span>
+        </button>
+
+        <p class="menu-hint">Toque em Jogar para começar</p>
+      </main>
+    </section>
+
+    <!-- ====================================================================
+         TELA 2: INTERFACE DAS FASES
+         Omnitrix V3 (Padrão Ampulheta <-> Chama Losango, ir e voltar!)
+         ==================================================================== -->
+    <section class="screen" id="screen-stages" aria-labelledby="stages-heading">
+      <header class="top-controls">
+        <button type="button" class="top-pill-btn" id="btn-back-menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Menu
+        </button>
+
+        <button
+          type="button"
+          class="top-pill-btn"
+          id="btn-reset-omnitrix"
+          style="display: none;"
+        >
+          Voltar ao Padrão
+        </button>
+
+        <button
+          type="button"
+          class="top-pill-btn top-icon-btn js-audio-toggle"
+          id="btn-audio-stages"
+          aria-label="Alternar efeitos sonoros"
+          title="Efeitos Sonoros"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </header>
+
+      <main class="stages-shell">
+        <h1 class="sr-only" id="stages-heading">Seleção de Fases — Omnitrix</h1>
+
+        <!-- Omnitrix V3 no Meio-Topo com Laterais Clicáveis (Ir ao Chama / Voltar ao Padrão) -->
+        <div class="omnitrix-stage stages-omnitrix-wrap" id="stage-omnitrix-stage">
+          <div class="omnitrix-assembly" id="stage-omnitrix-assembly">
+            <div class="omnitrix-aura" aria-hidden="true"></div>
+            <div class="omnitrix-orbit" aria-hidden="true"></div>
+            <div class="omnitrix-orbit-inner" aria-hidden="true"></div>
+            <div class="omnitrix-shockwave" id="stage-omnitrix-shockwave" aria-hidden="true"></div>
+
+            <!-- Lateral Esquerda Clicável do Relógio -->
+            <button
+              type="button"
+              class="omni-side-btn omni-side-btn--left"
+              id="btn-omni-left"
+              aria-label="Girar Omnitrix para a esquerda"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span class="omni-side-btn__label" id="omni-left-label">Girar</span>
+            </button>
+
+            <!-- Corpo Principal do Relógio -->
+            <div class="omnitrix-watch" id="stage-omnitrix-watch">
+              <span class="omnitrix-cuff omnitrix-cuff--top" aria-hidden="true"></span>
+              <span class="omnitrix-cuff omnitrix-cuff--bottom" aria-hidden="true"></span>
+
+              <div class="omnitrix-bezel" id="stage-omnitrix-bezel" aria-hidden="true">
+                <span class="omnitrix-pip"></span>
+                <span class="omnitrix-pip"></span>
+                <span class="omnitrix-pip"></span>
+                <span class="omnitrix-pip"></span>
+              </div>
+
+              <div class="omnitrix-faceplate">
+                <button
+                  type="button"
+                  class="omnitrix-core-btn"
+                  id="btn-omni-core"
+                  aria-label="Centro do Omnitrix — confirmar alien selecionado"
+                >
+                  <div class="omnitrix-morph-face" id="stage-omnitrix-morph">
+                    <span class="omni-shutter omni-shutter--left" aria-hidden="true"></span>
+                    <span class="omni-shutter omni-shutter--right" aria-hidden="true"></span>
+                    <svg class="omnitrix-diamond-outline" viewBox="0 0 100 100" aria-hidden="true">
+                      <polygon points="50,2 95,50 50,98 5,50" fill="none" stroke="#050806" stroke-width="6"/>
+                    </svg>
+                    <div class="omnitrix-core-slot" id="stage-omnitrix-core-content"></div>
+                  </div>
+                  <div class="omnitrix-lens-gleam" aria-hidden="true"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Lateral Direita Clicável do Relógio -->
+            <button
+              type="button"
+              class="omni-side-btn omni-side-btn--right"
+              id="btn-omni-right"
+              aria-label="Girar Omnitrix para a direita"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              <span class="omni-side-btn__label" id="omni-right-label">Chama</span>
+            </button>
+          </div>
+
+          <!-- Aviso Vermelho: CONTROLE BLOQUEADO -->
+          <div class="omni-lock-alert" aria-live="assertive">
+            <div class="omni-lock-alert__pill" id="omni-lock-alert-pill">
+              <span class="omni-lock-alert__dot" aria-hidden="true"></span>
+              <span>Controle bloqueado</span>
+            </div>
+          </div>
+
+          <!-- Legenda Dinâmica do Relógio -->
+          <div class="omni-dial-caption" aria-live="polite">
+            <span class="omni-dial-caption__tag" id="omni-caption-tag">Omnitrix Ativo • Modo Padrão</span>
+            <strong class="omni-dial-caption__name" id="omni-caption-name">Aguardando DNA</strong>
+            <span class="omni-dial-caption__hint" id="omni-caption-hint">
+              Gire para a direita para selecionar o Chama
+            </span>
+          </div>
+        </div>
+
+        <!-- ESPAÇO ABAIXO ENQUANTO O OMNITRIX ESTÁ NO PADRÃO / AGUARDANDO CONFIRMAÇÃO -->
+        <section class="standby-panel" id="standby-panel" aria-label="Scanner de DNA do Omnitrix">
+          <div class="standby-header">
+            <span class="standby-status">
+              <span class="standby-status__dot" aria-hidden="true"></span>
+              <span id="standby-status-text">Núcleo Ativo • Modo Padrão</span>
+            </span>
+            <span class="standby-code">OMNITRIX PROTO-01</span>
+          </div>
+
+          <div class="dna-scanner-visual">
+            <div class="dna-scanner-visual__beam" aria-hidden="true"></div>
+            <svg class="dna-waveform" viewBox="0 0 320 34" aria-hidden="true">
+              <path
+                class="dna-waveform__line"
+                d="M0 17 L48 17 L64 7 L80 27 L98 5 L118 29 L136 17 L184 17 L200 9 L216 25 L234 4 L254 28 L272 17 L320 17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h2 class="dna-scanner-visual__title" id="standby-title">
+              Nenhum Alien Selecionado no Mostrador
+            </h2>
+            <p class="dna-scanner-visual__desc" id="standby-desc">
+              Gire o Omnitrix para a direita (ou deslize sobre o relógio) para alternar entre o Modo Padrão e o Chama.
+            </p>
+            <button type="button" class="standby-confirm-cta is-hidden" id="btn-standby-confirm">
+              Confirmar Chama no Omnitrix
+            </button>
+          </div>
+
+          <div class="dna-slots" id="dna-slots-bar" role="group" aria-label="1 de 10 amostras de DNA disponíveis">
+            <button type="button" class="dna-slot is-ready" id="dna-slot-1" data-slot="1" aria-label="DNA 01: Chama (Disponível)" title="DNA 01: Chama (Disponível)"></button>
+            <button type="button" class="dna-slot" data-slot="2" aria-label="DNA 02: Controle bloqueado" title="DNA 02: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="3" aria-label="DNA 03: Controle bloqueado" title="DNA 03: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="4" aria-label="DNA 04: Controle bloqueado" title="DNA 04: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="5" aria-label="DNA 05: Controle bloqueado" title="DNA 05: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="6" aria-label="DNA 06: Controle bloqueado" title="DNA 06: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="7" aria-label="DNA 07: Controle bloqueado" title="DNA 07: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="8" aria-label="DNA 08: Controle bloqueado" title="DNA 08: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="9" aria-label="DNA 09: Controle bloqueado" title="DNA 09: Bloqueado"></button>
+            <button type="button" class="dna-slot" data-slot="10" aria-label="DNA 10: Controle bloqueado" title="DNA 10: Bloqueado"></button>
+          </div>
+
+          <div class="standby-legend">
+            <span>Amostras Desbloqueadas: <strong>1 / 10</strong></span>
+            <span>Navegação: <strong>Padrão ⇄ Chama</strong></span>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             INTERFACE COMPLETA DA FASE DO CHAMA (INSPIRADA NA ESTRELA PYROS)
+             ================================================================== -->
+        <section class="chama-stage-area" id="chama-stage-area" aria-label="Interface da Fase do Chama">
+          <!-- Faixa Planetária Estrela Pyros (Reativa à Dificuldade!) -->
+          <div class="pyros-sector-banner">
+            <div class="pyros-sector-banner__world">
+              <span class="pyros-mini-star" aria-hidden="true"></span>
+              <div>
+                <span class="pyros-sector-banner__title" id="pyros-env-title">Estrela Pyros • Calor em Elevação</span>
+                <span class="pyros-sector-banner__sub" id="pyros-env-sub">Domínio Solar Pyronita • Crosta Vulcânica &amp; Plasma</span>
+              </div>
+            </div>
+            <div class="pyros-sector-banner__pills">
+              <span class="pyros-pill">Clima: <strong id="pyros-env-status">Aquecendo</strong></span>
+              <span class="pyros-pill">Temp.: <strong id="pyros-temp-pill">4.200 K</strong></span>
+              <span class="pyros-pill pyros-pill--record is-hidden" id="pyros-record-pill">Recorde: <strong id="pyros-record-val">S • 0</strong></span>
+            </div>
+          </div>
+
+          <!-- 1º: BOTÃO GRANDE E ESTILOSO DE JOGAR A FASE (ROCHAS VULCÂNICAS + LAVA ESCORRENDO) -->
+          <div class="lava-play-wrap">
+            <button type="button" class="lava-play-btn" id="btn-play-chama-stage">
+              <div class="lava-play-btn__magma" aria-hidden="true"></div>
+
+              <!-- Arte Vetorial Cel-Shaded de Rochas Vulcânicas + Lava Fluindo por Baixo (Reativa à Dificuldade!) -->
+              <svg class="lava-play-btn__rocks" viewBox="0 0 960 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="volcSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#120607"/>
+                    <stop offset="52%" stop-color="#280e0a"/>
+                    <stop offset="86%" stop-color="#5e1b0a"/>
+                    <stop offset="100%" stop-color="#a83206"/>
+                  </linearGradient>
+                  <linearGradient id="farPeakGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#220d0c"/>
+                    <stop offset="68%" stop-color="#36130e"/>
+                    <stop offset="100%" stop-color="#6e1e09"/>
+                  </linearGradient>
+                  <linearGradient id="basaltTop" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4e2920"/>
+                    <stop offset="44%" stop-color="#24110e"/>
+                    <stop offset="82%" stop-color="#160a09"/>
+                    <stop offset="100%" stop-color="#3d140a"/>
+                  </linearGradient>
+                  <linearGradient id="basaltFacet" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#763d2d"/>
+                    <stop offset="55%" stop-color="#391b14"/>
+                    <stop offset="100%" stop-color="#190b09"/>
+                  </linearGradient>
+                  <linearGradient id="basaltEmberEdge" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#ff6608"/>
+                    <stop offset="22%" stop-color="#a82908"/>
+                    <stop offset="58%" stop-color="#2a110d"/>
+                    <stop offset="100%" stop-color="#160908"/>
+                  </linearGradient>
+                  <linearGradient id="lavaPoolGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff4d00"/>
+                    <stop offset="24%" stop-color="#ff9900"/>
+                    <stop offset="56%" stop-color="#ffdd55"/>
+                    <stop offset="84%" stop-color="#ff6a00"/>
+                    <stop offset="100%" stop-color="#b81800"/>
+                  </linearGradient>
+                  <linearGradient id="lavaRiverGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#d41d00"/>
+                    <stop offset="18%" stop-color="#ff7b00"/>
+                    <stop offset="42%" stop-color="#fff094"/>
+                    <stop offset="68%" stop-color="#ff6a00"/>
+                    <stop offset="86%" stop-color="#ffd54f"/>
+                    <stop offset="100%" stop-color="#c41800"/>
+                  </linearGradient>
+                  <linearGradient id="lavaCascadeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff8cc"/>
+                    <stop offset="36%" stop-color="#ffbb1a"/>
+                    <stop offset="76%" stop-color="#ff5100"/>
+                    <stop offset="100%" stop-color="#c91800"/>
+                  </linearGradient>
+                  <linearGradient id="btnEruptPlume" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="28%" stop-color="#ffe566"/>
+                    <stop offset="62%" stop-color="#ff5e00"/>
+                    <stop offset="100%" stop-color="#c80e00" stop-opacity="0"/>
+                  </linearGradient>
+                  <radialGradient id="btnHeatDome" cx="50%" cy="96%" r="76%">
+                    <stop offset="0%" stop-color="#fff2a8" stop-opacity="0.76"/>
+                    <stop offset="40%" stop-color="#ff7700" stop-opacity="0.48"/>
+                    <stop offset="100%" stop-color="#ff2600" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Fundo de Cratera Vulcânica -->
+                <rect x="0" y="0" width="960" height="220" fill="url(#volcSkyGrad)"/>
+
+                <!-- Silhueta distante de cadeia vulcânica escarpada -->
+                <path d="M0 144 L76 74 L152 108 L234 56 L326 112 L416 84 L486 46 L562 96 L658 60 L748 106 L838 58 L912 96 L960 66 L960 175 L0 175 Z" fill="url(#farPeakGrad)" opacity="0.88"/>
+
+                <!-- CAMADA REATIVA 1: Calor em Elevação (Ativa no Herói e intensifica no Mestre!) -->
+                <g class="btn-heat-layer">
+                  <rect x="0" y="0" width="960" height="220" fill="url(#btnHeatDome)"/>
+                  <path d="M50 158 Q250 74 480 148 T910 146" fill="none" stroke="#ffcf40" stroke-width="5" opacity="0.58"/>
+                  <path d="M120 164 Q480 34 840 160" fill="none" stroke="#ff6a00" stroke-width="8" opacity="0.52"/>
+                </g>
+
+                <!-- CAMADA REATIVA 2: ERUPÇÃO VULCÂNICA (Gêiseres e jatos de lava no Mestre!) -->
+                <g class="btn-eruption-layer">
+                  <path class="btn-eruption-jet" d="M138 172 Q168 74 202 8 Q232 82 260 172 Z" fill="url(#btnEruptPlume)"/>
+                  <path class="btn-eruption-jet btn-eruption-jet--2" d="M402 170 Q458 40 486 -6 Q522 50 568 170 Z" fill="url(#btnEruptPlume)"/>
+                  <path class="btn-eruption-jet btn-eruption-jet--3" d="M708 172 Q746 62 776 6 Q806 72 840 172 Z" fill="url(#btnEruptPlume)"/>
+                  <circle cx="152" cy="36" r="6" fill="#fff4b8"/>
+                  <circle cx="268" cy="24" r="4.5" fill="#ffae24"/>
+                  <circle cx="430" cy="18" r="7" fill="#ffffff"/>
+                  <circle cx="548" cy="26" r="5.5" fill="#ffe066"/>
+                  <circle cx="734" cy="22" r="6" fill="#fff4b8"/>
+                  <circle cx="848" cy="34" r="5" fill="#ff8400"/>
+                </g>
+
+                <!-- LAGO E RIO DE LAVA INCANDESCENTE FLUINDO POR BAIXO DE TODAS AS PEDRAS -->
+                <path d="M0 142 Q120 132 240 144 T480 140 T720 145 T960 138 L960 220 L0 220 Z" fill="url(#lavaPoolGrad)"/>
+                <path class="lava-wave" d="M0 164 Q85 150 170 166 T340 162 T510 168 T680 160 T850 166 T960 162 L960 220 L0 220 Z" fill="url(#lavaRiverGrad)" opacity="0.88"/>
+                <path class="lava-wave" d="M0 184 Q110 174 220 186 T440 182 T660 188 T880 180 L960 184 L960 220 L0 220 Z" fill="#fff4b5" opacity="0.62"/>
+
+                <!-- CASCATAS ORGÂNICAS DE LAVA ESCORRENDO ENTRE OS PENHASCOS -->
+                <g class="lava-streams" opacity="0.95">
+                  <path d="M188 94 C198 112 178 130 166 156 L196 158 C206 132 222 114 212 96 Z" fill="url(#lavaCascadeGrad)"/>
+                  <path d="M746 92 C736 112 756 130 770 158 L798 158 C786 130 766 112 772 92 Z" fill="url(#lavaCascadeGrad)"/>
+                </g>
+
+                <!-- ROCHAS E PEDRAS VULCÂNICAS ESCULPIDAS EM CEL-SHADING (SAINDO DA LAVA!) -->
+                <g stroke="#070404" stroke-width="4" stroke-linejoin="round">
+                  <!-- Maciço Vulcânico Esquerdo -->
+                  <polygon points="-8,224 -8,86 44,58 112,72 154,108 184,154 148,186 62,196 -8,224" fill="url(#basaltTop)"/>
+                  <polygon points="44,58 112,72 96,118 28,112 16,84" fill="url(#basaltFacet)" stroke-width="2.4"/>
+                  <polygon points="-8,144 68,128 134,156 148,186 54,198 -8,188" fill="url(#basaltEmberEdge)"/>
+
+                  <!-- Pedra Vulcânica Esquerda-Centro (emergindo da lava) -->
+                  <polygon points="186,174 218,124 274,116 324,144 338,176 284,188 216,186" fill="url(#basaltEmberEdge)"/>
+                  <polygon points="218,124 274,116 296,144 234,150" fill="url(#basaltFacet)" stroke-width="2.2"/>
+
+                  <!-- Afloramento Rochoso Central Baixo (emoldura sem poluir o título!) -->
+                  <polygon points="368,182 406,146 468,138 518,150 562,144 602,178 544,194 422,194" fill="url(#basaltEmberEdge)"/>
+                  <polygon points="406,146 468,138 494,162 426,166" fill="url(#basaltFacet)" stroke-width="2.2"/>
+
+                  <!-- Pedra Vulcânica Direita-Centro (emergindo da lava) -->
+                  <polygon points="632,176 664,126 720,114 768,142 778,176 724,188 658,186" fill="url(#basaltEmberEdge)"/>
+                  <polygon points="664,126 720,114 736,146 676,150" fill="url(#basaltFacet)" stroke-width="2.2"/>
+
+                  <!-- Maciço Vulcânico Direito -->
+                  <polygon points="968,224 968,80 912,52 842,70 798,108 776,156 814,188 902,196 968,224" fill="url(#basaltTop)"/>
+                  <polygon points="912,52 842,70 860,118 932,110 946,80" fill="url(#basaltFacet)" stroke-width="2.4"/>
+                  <polygon points="968,142 888,126 822,158 814,188 908,198 968,188" fill="url(#basaltEmberEdge)"/>
+
+                  <!-- Pedregulhos vulcânicos menores flutuando na margem de lava em primeiro plano -->
+                  <polygon points="104,208 128,184 176,188 192,212 138,218" fill="url(#basaltEmberEdge)" stroke-width="3.2"/>
+                  <polygon points="308,212 332,190 374,194 388,214 338,218" fill="url(#basaltEmberEdge)" stroke-width="3.2"/>
+                  <polygon points="576,212 602,188 646,192 658,214 606,218" fill="url(#basaltEmberEdge)" stroke-width="3.2"/>
+                  <polygon points="776,208 802,184 850,188 866,212 812,218" fill="url(#basaltEmberEdge)" stroke-width="3.2"/>
+                </g>
+
+                <!-- Fissuras incandescentes rachando as rochas vulcânicas -->
+                <g class="btn-lava-cracks" fill="none" stroke="#ffaa24" stroke-width="2.8" stroke-linecap="round">
+                  <path d="M52 88 L78 122 L62 162"/>
+                  <path d="M242 134 L268 158 L256 178"/>
+                  <path d="M446 150 L478 172 L512 162"/>
+                  <path d="M708 132 L688 158 L704 178"/>
+                  <path d="M902 86 L876 122 L894 162"/>
+                </g>
+
+                <!-- Bolhas e faíscas incandescentes fervendo na lava abaixo das pedras -->
+                <g class="lava-streams" opacity="0.96">
+                  <ellipse cx="204" cy="198" rx="14" ry="4.5" fill="#fff6c2" opacity="0.86"/>
+                  <ellipse cx="476" cy="204" rx="22" ry="5" fill="#fff6c2" opacity="0.88"/>
+                  <ellipse cx="732" cy="199" rx="16" ry="4.5" fill="#fff6c2" opacity="0.86"/>
+                  <circle cx="90" cy="198" r="4.5" fill="#ffe680"/>
+                  <circle cx="394" cy="196" r="5" fill="#fff6c2"/>
+                  <circle cx="566" cy="198" r="4.5" fill="#ffe066"/>
+                  <circle cx="884" cy="198" r="4.5" fill="#fff6c2"/>
+                </g>
+              </svg>
+
+              <div class="lava-play-btn__heat-glint" aria-hidden="true"></div>
+              <div class="lava-play-btn__scrim" aria-hidden="true"></div>
+
+              <span class="lava-play-btn__kicker">Fase 01 • Chama</span>
+              <span class="lava-play-btn__label">Jogar Fase</span>
+              <span class="lava-play-btn__sub" id="lava-btn-difficulty-sub">
+                Floresta em Brasas • Dificuldade: Herói
+              </span>
+            </button>
+          </div>
+
+          <!-- 2º: ESCOLHA DA DIFICULDADE + RESUMO DA HISTÓRIA DA FASE -->
+          <div class="stage-details-grid">
+            <!-- Escolha da Dificuldade -->
+            <article class="volcanic-card" aria-labelledby="difficulty-card-title">
+              <span class="card-kicker">Configuração da Missão</span>
+              <h2 class="card-title" id="difficulty-card-title">Escolha a Dificuldade</h2>
+              <div class="difficulty-list" id="difficulty-list" role="group" aria-label="Níveis de dificuldade da fase">
+                <!-- Preenchido dinamicamente por omnitrixStage.js -->
+              </div>
+              <div class="story-meta-row" id="difficulty-metrics-row">
+                <div class="story-chip">
+                  <span class="story-chip__label">Recarga</span>
+                  <span class="story-chip__val" id="diff-metric-charge">Padrão</span>
+                </div>
+                <div class="story-chip">
+                  <span class="story-chip__label">Drones</span>
+                  <span class="story-chip__val" id="diff-metric-drones">Normais</span>
+                </div>
+                <div class="story-chip">
+                  <span class="story-chip__label">Recompensa</span>
+                  <span class="story-chip__val" id="diff-metric-bonus">1.5x XP</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Resumo da História da Fase (sem tempo estipulado!) -->
+            <article class="volcanic-card" aria-labelledby="story-card-title">
+              <span class="card-kicker">Resumo da História</span>
+              <h2 class="card-title" id="story-card-title">Operação: Primeiro Despertar</h2>
+              <div id="stage-story-body"></div>
+
+              <div class="story-meta-row story-meta-row--two">
+                <div class="story-chip">
+                  <span class="story-chip__label">Local</span>
+                  <span class="story-chip__val" id="story-meta-location">Floresta Nacional de Yosemite</span>
+                </div>
+                <div class="story-chip">
+                  <span class="story-chip__label">Ameaça</span>
+                  <span class="story-chip__val" id="story-meta-threat">Drones de Vilgax</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3º: RESUMO DO ALIEN (CHAMA), PLANETA PYROS, PODERES, FRAQUEZAS E IMAGEM -->
+          <article class="alien-profile-card" aria-labelledby="alien-profile-title">
+            <span class="card-kicker">Banco de Dados do Omnitrix • Dossiê Pyronita</span>
+
+            <div class="alien-profile-top">
+              <div class="alien-sprite-stage">
+                <img
+                  src="assets/images/chama-sprite.png"
+                  alt="Chama — Alien Pyronita de Ben 10 Clássico"
+                  class="alien-sprite-stage__img"
+                >
+                <div class="alien-sprite-stage__base" aria-hidden="true"></div>
+              </div>
+
+              <div class="alien-identity">
+                <h2 class="alien-identity__name" id="alien-profile-title">Chama (Heatblast)</h2>
+
+                <div class="alien-facts-grid">
+                  <div class="story-chip">
+                    <span class="story-chip__label">Espécie</span>
+                    <span class="story-chip__val" id="lore-species">Pyronita</span>
+                  </div>
+                  <div class="story-chip">
+                    <span class="story-chip__label">Planeta / Origem</span>
+                    <span class="story-chip__val" id="lore-homeworld">Estrela Pyros</span>
+                  </div>
+                  <div class="story-chip">
+                    <span class="story-chip__label">Estreia Clássica</span>
+                    <span class="story-chip__val" id="lore-debut">Ep. 01</span>
+                  </div>
+                </div>
+
+                <p class="alien-bio" id="lore-bio"></p>
+                <div class="pyros-world-box" id="lore-pyros-world"></div>
+              </div>
+            </div>
+
+            <div class="alien-lore-columns">
+              <div class="lore-box">
+                <span class="card-kicker">Poderes e Habilidades</span>
+                <ul class="lore-list" id="lore-powers-list"></ul>
+              </div>
+
+              <div class="lore-box">
+                <span class="card-kicker">Fraquezas Conhecidas</span>
+                <ul class="lore-list" id="lore-weaknesses-list"></ul>
+              </div>
+            </div>
+
+            <div class="lore-trivia" id="lore-trivia"></div>
+          </article>
+        </section>
+      </main>
+    </section>
+
+    <!-- ====================================================================
+         TELA 3: FASE 01 JOGÁVEL — CHAMA (FLORESTA EM CHAMAS • 3 ATOS)
+         ==================================================================== -->
+    <section class="game-screen" id="screen-game" aria-label="Fase Jogável: Chama — Floresta em Chamas">
+      <canvas class="game-canvas" id="game-canvas"></canvas>
+
+      <!-- Barras Cinematográficas (Close da Transformação & Supernova) -->
+      <div class="cinema-bar cinema-bar--top" aria-hidden="true"></div>
+      <div class="cinema-bar cinema-bar--bottom" aria-hidden="true"></div>
+
+      <!-- HUD Superior Mobile-First -->
+      <header class="game-hud">
+        <div class="hud-hero-card">
+          <div class="hud-hero-avatar">
+            <img src="assets/images/chama-sprite.png" alt="Chama">
+          </div>
+          <div class="hud-bars">
+            <div class="hud-bar-row">
+              <div class="hud-bar-meta">
+                <span>CHAMA • HP</span>
+                <span id="hud-hp-val">100%</span>
+              </div>
+              <div class="hud-track">
+                <div class="hud-fill hud-fill--hp" id="hud-hp-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right-group">
+          <div class="hud-objective-pill">
+            <span class="hud-objective-pill__act" id="hud-act-label">PARTE 1 • CHÃO</span>
+            <span class="hud-objective-pill__goal" id="hud-goal-label">Drones: 0/25</span>
+          </div>
+          <button type="button" class="hud-pause-btn" id="btn-game-pause" aria-label="Pausar fase" title="Pausar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Pill flutuante de Combo + Barra de Vida do Boss Final + Botão Pular Intro -->
+      <div class="hud-combo-pill" id="hud-combo-pill" aria-live="polite">COMBO ×3</div>
+
+      <div class="boss-hud" id="boss-hud" aria-live="polite">
+        <div class="boss-hud__head">
+          <span class="boss-hud__name">ROBÔ GIGANTE DE VILGAX</span>
+          <span class="boss-hud__pct" id="boss-hp-text">100%</span>
+        </div>
+        <div class="boss-hud__track">
+          <div class="boss-hud__fill" id="boss-hp-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <button type="button" class="skip-intro-btn" id="btn-skip-intro" aria-label="Pular introdução">
+        Pular Intro ⏭
+      </button>
+
+      <!-- Banner de Transição de Ato -->
+      <div class="act-banner" id="game-act-banner" aria-live="polite">
+        <span class="act-banner__kicker" id="act-banner-kicker">Parte 1</span>
+        <strong class="act-banner__title" id="act-banner-title">Floresta em Chamas</strong>
+      </div>
+
+      <!-- Caixa de Diálogo Estilosa (Ben, Chama & Supernova) -->
+      <div class="b10-dialog-wrap" id="game-dialog-wrap" aria-live="assertive">
+        <span class="b10-dialog__speaker-tag" id="game-dialog-speaker">BEN TENNYSON</span>
+        <div class="b10-dialog-box" id="game-dialog-box" role="button" tabindex="0">
+          <div class="b10-dialog__portrait" id="game-dialog-portrait"></div>
+          <div class="b10-dialog__body">
+            <p class="b10-dialog__text" id="game-dialog-text"></p>
+            <span class="b10-dialog__cta" id="game-dialog-cta">Toque para continuar ▶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botão Central Especial Clean (Supernova & Furacão de Fogo!) -->
+      <div class="supernova-fire-dock" id="supernova-fire-dock">
+        <button
+          type="button"
+          class="supernova-fire-btn"
+          id="btn-supernova-hold"
+          aria-label="Segure o botão de fogo para carregar o ataque especial"
+        >
+          <svg class="supernova-fire-btn__ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="supernova-ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="supernova-ring-fill" id="supernova-ring-fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="supernova-fire-btn__core" aria-hidden="true">
+            <svg class="supernova-flame-icon" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="snFlameCleanOuter" x1="0" y1="1" x2="0.15" y2="0">
+                  <stop offset="0%" stop-color="#e62e00"/>
+                  <stop offset="52%" stop-color="#ff8800"/>
+                  <stop offset="100%" stop-color="#ffe978"/>
+                </linearGradient>
+                <linearGradient id="snFlameCleanInner" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#ffc933"/>
+                  <stop offset="68%" stop-color="#fff8cc"/>
+                  <stop offset="100%" stop-color="#ffffff"/>
+                </linearGradient>
+              </defs>
+              <!-- Chama Clean Minimalista de Alta Legibilidade -->
+              <path
+                d="M34.5 6C34.5 16.5 47 21.5 47 36.2C47 46.8 39.8 55 31.8 55C23.5 55 17 47.4 17 37.6C17 30.2 20.6 24.4 24.8 19.6C24.2 24.4 26.2 28.1 29.2 29.1C27.4 20.4 30.4 12.6 34.5 6Z"
+                fill="url(#snFlameCleanOuter)"
+              />
+              <path
+                d="M33.2 24.5C34.2 31.2 40.2 34.2 40.2 41.4C40.2 46.6 36.5 50.8 31.8 50.8C27.2 50.8 23.6 46.6 23.6 41.4C23.6 37.2 25.8 33.8 28.4 31.4C28 34.2 29.2 36.4 31 37C30.2 32.8 31.5 28.2 33.2 24.5Z"
+                fill="url(#snFlameCleanInner)"
+              />
+            </svg>
+          </span>
+          <span class="supernova-fire-btn__pct" id="supernova-hold-pct">SEGURE</span>
+        </button>
+        <span class="supernova-fire-dock__hint" id="supernova-fire-hint">Segure para carregar a Supernova!</span>
+      </div>
+
+      <!-- Controles Virtuais Multitoque Mobile-First -->
+      <div class="touch-controls" id="touch-controls">
+        <!-- Joystick Analógico Omnitrix (Esquerda) -->
+        <div class="v-joystick" id="v-joystick" aria-label="Controle direcional">
+          <span class="v-joystick__ring" aria-hidden="true"></span>
+          <div class="v-joystick__knob" id="v-joystick-knob"></div>
+        </div>
+
+        <!-- Botões de Poder (Direita) -->
+        <div class="v-actions">
+          <div class="v-actions-row">
+            <button type="button" class="v-btn v-btn--jump" id="v-btn-jump" aria-label="Pular ou Dash Explosivo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+              <span id="v-btn-jump-label">Pular</span>
+            </button>
+
+            <button type="button" class="v-btn v-btn--fireball" id="v-btn-fireball" aria-label="Disparar Bola de Fogo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="12" r="7"></circle>
+              </svg>
+              <span>Bola</span>
+            </button>
+
+            <button type="button" class="v-btn v-btn--jet" id="v-btn-jet" aria-label="Segurar Jato de Fogo">
+              <svg class="v-btn-jet__ring" viewBox="0 0 92 92" aria-hidden="true">
+                <circle class="v-btn-jet__track" cx="46" cy="46" r="41"></circle>
+                <circle class="v-btn-jet__fill" id="jet-ring-fill" cx="46" cy="46" r="41"></circle>
+              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2c.6 4.4 5 5.6 5 10.6 0 2.9-2.2 5.4-5 5.4s-5-2.5-5-5.4c0-1.6.6-3.1 1.6-4.4-.2 1.4.4 2.6 1.4 3-.6-3.4.9-6.8 2-9.2z"/>
+              </svg>
+              <span id="v-btn-jet-label">Jato</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktop-key-hint" aria-hidden="true">
+        WASD / Setas: Mover • J: Bola • K: Jato (Chão) • Shift (Voo): Dash • Espaço (segurar): Especial • P: Pausa
+      </div>
+
+      <!-- Overlay de Pausa -->
+      <div class="game-overlay" id="game-pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="game-overlay__card">
+          <h2 class="game-overlay__title" id="pause-title">Jogo Pausado</h2>
+          <p style="font-size:0.9rem;color:#d6cdc8;">
+            Domine os poderes do Chama, absorva orbes de energia para curar e enfrente o Robô Gigante de Vilgax!
+          </p>
+          <div class="game-overlay__actions">
+            <button type="button" class="top-pill-btn" id="btn-pause-resume" style="color:var(--omni-lime);">Continuar</button>
+            <button type="button" class="top-pill-btn js-audio-toggle" aria-label="Alternar áudio" aria-pressed="true">Som</button>
+            <button type="button" class="top-pill-btn" id="btn-pause-restart">Reiniciar</button>
+            <button type="button" class="top-pill-btn" id="btn-pause-exit">Seleção de Fases</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlay de Vitória / Resultado (Estilo Ben 10 Clássico) -->
+      <div class="game-overlay game-overlay--victory" id="game-result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div class="victory-sunburst" aria-hidden="true"></div>
+        <div class="victory-card" id="result-card">
+          <div class="victory-ribbon" id="result-badge">MISSÃO CONCLUÍDA • SETOR YOSEMITE</div>
+
+          <div class="victory-hero-row">
+            <span class="victory-wing victory-wing--left" aria-hidden="true"></span>
+            <div class="victory-medallion">
+              <span class="victory-medallion__orbit" aria-hidden="true"></span>
+              <span class="victory-medallion__rank" id="result-rank">S</span>
+            </div>
+            <span class="victory-wing victory-wing--right" aria-hidden="true"></span>
+          </div>
+
+          <div class="victory-stars" id="result-stars" aria-label="Classificação por estrelas">★★★</div>
+          <h2 class="victory-title" id="result-title">VITÓRIA HEROICA!</h2>
+          <p class="victory-subtitle" id="result-subtitle"></p>
+
+          <div class="victory-stats">
+            <div class="victory-stat victory-stat--gold">
+              <span class="victory-stat__label">Pontuação</span>
+              <strong class="victory-stat__val" id="result-score">0</strong>
+            </div>
+            <div class="victory-stat victory-stat--lime">
+              <span class="victory-stat__label">Robôs</span>
+              <strong class="victory-stat__val" id="result-kills">0</strong>
+            </div>
+            <div class="victory-stat victory-stat--ember">
+              <span class="victory-stat__label">Dificuldade</span>
+              <strong class="victory-stat__val" id="result-diff">Herói</strong>
+            </div>
+          </div>
+
+          <div class="victory-actions">
+            <button type="button" class="victory-cta victory-cta--primary" id="btn-result-exit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Voltar à Seleção de Fases</span>
+            </button>
+            <button type="button" class="victory-cta victory-cta--replay" id="btn-result-replay">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Jogar Novamente</span>
+            </button>
+          </div>
+
+          <p class="game-overlay__credit">Créditos dos sprites do Chama: Dragonrod</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

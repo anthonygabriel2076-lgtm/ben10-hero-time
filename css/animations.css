@@ -1,0 +1,442 @@
+/* ==========================================================================
+   BEN 10 - HERO TIME! — ANIMAÇÕES E TRANSIÇÕES CINEMATOGRÁFICAS
+   ========================================================================== */
+
+@keyframes slowSpin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes watchLevitate {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Calibração mecânica passo-a-passo no Omnitrix do Menu */
+@keyframes bezelCalibrateSpin {
+  0%,
+  12% {
+    transform: rotate(0deg);
+  }
+  26%,
+  38% {
+    transform: rotate(45deg);
+  }
+  52%,
+  64% {
+    transform: rotate(0deg);
+  }
+  78%,
+  88% {
+    transform: rotate(-45deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes dialPopUp {
+  0% {
+    transform: scale(0.74);
+    filter: brightness(1.5);
+  }
+  55% {
+    transform: scale(1.07);
+    filter: brightness(1.22);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.72);
+    opacity: 0;
+  }
+}
+
+@keyframes auraBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes diamondPulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes emptyRingPulse {
+  0%,
+  100% {
+    transform: scale(0.86);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.98;
+  }
+}
+
+/* Preserva a centralização matemática (-50%, -50%) durante toda a animação */
+@keyframes silhouettePopCenter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55) rotate(-6deg);
+    filter: brightness(2.2) drop-shadow(0 0 14px #ffffff);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 6px rgba(244, 255, 196, 0.92));
+  }
+}
+
+@keyframes redErrorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-10px) rotate(-3.5deg);
+  }
+  36% {
+    transform: translateX(10px) rotate(3.5deg);
+  }
+  54% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  74% {
+    transform: translateX(7px) rotate(2deg);
+  }
+}
+
+@keyframes redFlashBlink {
+  0%,
+  100% {
+    filter: brightness(1.22);
+  }
+  50% {
+    filter: brightness(0.68);
+  }
+}
+
+@keyframes sheenSweep {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 145%;
+  }
+}
+
+@keyframes scannerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes magmaFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pyrosCoronaPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes solarFlareArc {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0) scaleX(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translateY(-4px) scaleX(1.03);
+  }
+}
+
+@keyframes spriteFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes staggerRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Transição cinematográfica em explosão do emblema do Omnitrix */
+@keyframes omniFlashAnim {
+  0% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+  30% {
+    opacity: 0.98;
+    transform: scale(1);
+  }
+  66% {
+    opacity: 0.94;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes flashEmblemSpin {
+  0% {
+    transform: scale(0.55) rotate(-45deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.12) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.45) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeSimple {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes waveformDraw {
+  0% {
+    stroke-dashoffset: 420;
+    opacity: 0.45;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -420;
+    opacity: 0.45;
+  }
+}
+
+@keyframes lavaStreamPulse {
+  0%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 6px rgba(255, 132, 0, 0.65));
+  }
+  50% {
+    filter: brightness(1.24) drop-shadow(0 0 15px rgba(255, 212, 60, 0.95));
+  }
+}
+
+.lava-streams {
+  animation: lavaStreamPulse 2.3s ease-in-out infinite;
+}
+
+.lava-wave {
+  animation: auraBreath 2.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.omni-flash.is-playing svg {
+  animation: flashEmblemSpin 520ms var(--ease-snap) forwards;
+}
+
+/* Rotação fluida contínua no Omnitrix do Menu */
+@keyframes bezelSmoothOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gêiseres vulcânicos em erupção (Dificuldade Mestre) */
+@keyframes eruptionGeyser {
+  0%,
+  100% {
+    transform: scaleY(0.94) scaleX(0.98);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scaleY(1.1) scaleX(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes eruptionSkyFlash {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Reatividade dos elementos da fase Chama conforme a dificuldade escolhida */
+.app-shell.theme-chama.diff-recruta .lava-play-btn__magma {
+  animation-duration: 9s;
+  filter: saturate(0.85) brightness(0.92);
+}
+
+.app-shell.theme-chama.diff-recruta .pyros-sector-banner {
+  border-color: var(--ink);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 195, 90, 0.25);
+}
+
+.app-shell.theme-chama.diff-mestre .lava-play-btn__magma {
+  animation-duration: 2.3s;
+  filter: saturate(1.32) brightness(1.18);
+}
+
+.app-shell.theme-chama.diff-mestre .lava-play-btn {
+  box-shadow:
+    0 10px 0 var(--ink),
+    0 0 64px rgba(255, 80, 0, 0.76),
+    inset 0 0 46px rgba(255, 190, 30, 0.55);
+}
+
+.app-shell.theme-chama.diff-mestre .volcanic-card,
+.app-shell.theme-chama.diff-mestre .alien-profile-card {
+  border-top-color: #ff3b00;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.8),
+    0 0 28px rgba(255, 72, 0, 0.28),
+    inset 0 1px 0 rgba(255, 224, 96, 0.52);
+}
+
+.app-shell.theme-chama.diff-mestre .pyros-sector-banner {
+  background: linear-gradient(95deg, rgba(122, 18, 4, 0.95) 0%, rgba(44, 10, 6, 0.96) 55%, rgba(112, 22, 4, 0.95) 100%);
+  box-shadow: 0 10px 30px rgba(255, 64, 0, 0.35), inset 0 1px 0 rgba(255, 232, 110, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
